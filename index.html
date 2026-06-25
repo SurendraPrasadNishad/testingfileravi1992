@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation System</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#ececec;
+    font-family:Arial,sans-serif;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+#loginSection{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login-box{
+    width:100%;
+    max-width:400px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#0b63b5;
+    color:#fff;
+    font-size:15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* =========================
+   APP SECTION
+========================= */
+#appSection{
+    display:none;
+    min-height:100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar{
+    background:#0b63b5;
+    color:#fff;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.navbar h2{
+    font-size:20px;
+}
+
+.logout-btn{
+    background:#fff;
+    color:#0b63b5;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+    padding:20px;
+}
+
+/* =========================
+   FORM BOX
+========================= */
+.form-box{
+    max-width:1000px;
+    margin:0 auto 20px;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.08);
+}
+
+.form-box h2{
+    margin-bottom:15px;
+}
+
+.form-box input[type="text"]{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+/* =========================
+   FORM TABLE
+========================= */
+#itemTable{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+#itemTable th,
+#itemTable td{
+    border:1px solid #000;
+    padding:6px;
+    text-align:center;
+}
+
+#itemTable input{
+    width:100%;
+    border:none;
+    outline:none;
+    padding:6px;
+    font-size:14px;
+}
+
+#itemTable td:nth-child(2) input{
+    text-align:left;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn{
+    padding:10px 15px;
+    margin-top:10px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.add-btn{
+    background:green;
+    color:#fff;
+    margin-right:10px;
+}
+
+.generate-btn{
+    background:#0b63b5;
+    color:#fff;
+}
+
+.download-btn{
+    display:none;
+    margin:20px auto;
+    padding:12px 25px;
+    font-size:16px;
+    cursor:pointer;
+    background:#222;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+}
+
+/* =========================
+   QUOTATION PAGE
+========================= */
+#quotation{
+    display:none;
+    width:210mm;
+    min-height:297mm;
+    background:#fff;
+    margin:auto;
+    padding:12mm 15mm;
+    position:relative;
+    overflow:hidden;
+}
+
+.arabic{
+    font-family:'Noto Naskh Arabic', serif;
+}
+
+.header{
+    text-align:center;
+}
+
+.header h1{
+    color:#d60000;
+    font-size:18pt;
+    margin-bottom:2px;
+}
+
+.header h2{
+    color:#0b63b5;
+    font-size:15pt;
+    font-weight:normal;
+}
+
+.red-line{
+    border-top:1px solid #d60000;
+    margin-top:8px;
+}
+
+.title{
+    text-align:center;
+    margin-top:18px;
+    margin-bottom:25px;
+    font-size:16pt;
+}
+
+#quotation table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+#quotation th,
+#quotation td{
+    border:1px solid #000;
+    padding:6px;
+    font-size:11pt;
+}
+
+#quotation th{
+    text-align:center;
+    font-weight:bold;
+}
+
+#quotation td{
+    vertical-align:top;
+}
+
+.transport{
+    margin-top:40px;
+    margin-left:10px;
+    font-size:11pt;
+}
+
+.customer-company{
+    text-align:center;
+    font-size:14pt;
+    font-weight:bold;
+    margin-top:20px;
+    margin-bottom:15px;
+    text-transform:uppercase;
+}
+
+.signature{
+    margin-top:50px;
+    font-size:11pt;
+    line-height:2;
+}
+
+.footer{
+    position:absolute;
+    bottom:10mm;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:#1d5fa8;
+    font-size:9pt;
+    padding:0 15mm;
+}
+
+.footer .arabic{
+    direction:rtl;
+}
+
+@media print{
+    body{
+        background:white;
+        padding:0;
+    }
+
+    #quotation{
+        width:210mm;
+        height:297mm;
+        margin:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginSection">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="appSection">
+
+    <!-- NAVBAR -->
+    <div class="navbar" id="navbar">
+        <h2>Quotation System</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container">
+
+        <!-- FORM SECTION -->
+        <div id="formSection" class="form-box">
+            <h2>Create Quotation</h2>
+
+            <input type="text" id="company" placeholder="Company Name">
+
+            <table id="itemTable">
+                <thead>
+                    <tr>
+                        <th style="width:80px;">SN</th>
+                        <th>Description</th>
+                        <th style="width:180px;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="itemTableBody"></tbody>
+            </table>
+
+            <button class="btn add-btn" onclick="addRow()">Add Item</button>
+            <button class="btn generate-btn" onclick="generateQuotation()">Submit</button>
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+        <button class="download-btn" id="downloadBtn" onclick="generatePDF()">
+            Download PDF
+        </button>
+
+        <!-- QUOTATION PREVIEW -->
+        <div id="quotation">
+
+            <div class="header">
+                <h1 class="arabic">
+                    هاشم بن قاسم الزدجالي للتجارة
+                </h1>
+
+                <h2>
+                    HASHIM QASIM AL ZADJALI TRADING
+                </h2>
+
+                <div class="red-line"></div>
+            </div>
+
+            <br/>
+            <br/>
+            <br/>
+
+            <div class="customer-company" id="companyDisplay">
+                To:
+            </div>
+
+            <div class="title">
+                QUOTATION
+            </div>
+
+            <br/>
+            <br/>
+            <br/>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th width="40">SNo.</th>
+                        <th>DESCRIPTION</th>
+                        <th width="180">PRICE</th>
+                    </tr>
+                </thead>
+                <tbody id="quotationRows"></tbody>
+            </table>
+
+            <br/>
+            <br/>
+            <br/>
+
+            <div class="transport">
+                (Transport Include)
+            </div>
+
+            <br/>
+            <br/>
+            <br/>
+            <br/>
+            <br/>
+
+            <div class="signature">
+                Yours Faithfully
+                <br>
+                RAVI KUMAR
+            </div>
+
+            <div class="footer">
+                <div class="arabic">
+                    س.ت: ١٥٩٣٠٨٩، الوادي الكبير، سلطنة عُمان - نقال: (+٩٦٨) ٧٩٥٠٠٨٥٨
+                </div>
+
+                <div>
+                    C.R. No.: 1593089, Wadi Kabir, Sultanate of Oman - GSM: (+968) 79500858
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+/* =========================
+   LOGIN DETAILS
+========================= */
+const VALID_USERNAME = "RaviN";
+const VALID_PASSWORD = "Binu@2019";
+
+/* =========================
+   PAGE LOAD
+========================= */
+window.onload = function(){
+    document.getElementById("loginSection").style.display = "flex";
+    document.getElementById("appSection").style.display = "none";
+};
+
+/* =========================
+   LOGIN
+========================= */
+function login(){
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value.trim();
+
+    if(u === VALID_USERNAME && p === VALID_PASSWORD){
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("appSection").style.display = "block";
+
+        // add first row if none exists
+        if(document.querySelectorAll("#itemTableBody tr").length === 0){
+            addRow();
+        }
+    } else {
+        alert("Invalid Login");
+    }
+}
+
+/* =========================
+   LOGOUT
+========================= */
+function logout(){
+    document.getElementById("loginSection").style.display = "flex";
+    document.getElementById("appSection").style.display = "none";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+}
+
+/* =========================
+   ADD FORM ROW DYNAMICALLY
+========================= */
+function addRow(){
+    const tbody = document.getElementById("itemTableBody");
+    const rowCount = tbody.rows.length + 1;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td><input type="text" class="sno" value="${rowCount}"></td>
+        <td><input type="text" class="desc" placeholder="Item description"></td>
+        <td><input type="text" class="amt" placeholder="Amount"></td>
+    `;
+    tbody.appendChild(row);
+}
+
+/* =========================
+   GENERATE QUOTATION
+   Hide form and show only quotation
+========================= */
+function generateQuotation(){
+    const company = document.getElementById("company").value.trim();
+    document.getElementById("companyDisplay").innerText = "To: " + (company || "");
+
+    const snoList  = document.querySelectorAll(".sno");
+    const descList = document.querySelectorAll(".desc");
+    const amtList  = document.querySelectorAll(".amt");
+
+    let html = "";
+    let itemCount = 0;
+
+    for(let i = 0; i < snoList.length; i++){
+        const sno  = snoList[i].value.trim();
+        const desc = descList[i].value.trim();
+        const amt  = amtList[i].value.trim();
+
+        // skip empty row
+        if(!sno && !desc && !amt) continue;
+
+        itemCount++;
+
+        html += `
+            <tr>
+                <td>${sno || itemCount}</td>
+                <td>${desc || ""}</td>
+                <td>${amt || ""} OMANI RIYAL</td>
+            </tr>
+        `;
+    }
+
+    // if no rows entered, still show one blank row
+    if(itemCount === 0){
+        html = `
+            <tr>
+                <td>1</td>
+                <td></td>
+                <td></td>
+            </tr>
+        `;
+    }
+
+    document.getElementById("quotationRows").innerHTML = html;
+
+    // HIDE FORM + NAVBAR
+    document.getElementById("formSection").style.display = "none";
+    document.getElementById("navbar").style.display = "none";
+
+    // SHOW ONLY QUOTATION + DOWNLOAD BUTTON
+    document.getElementById("quotation").style.display = "block";
+    document.getElementById("downloadBtn").style.display = "block";
+}
+
+/* =========================
+   PDF DOWNLOAD
+========================= */
+function generatePDF(){
+    const element = document.getElementById("quotation");
+
+    const options = {
+        margin: 0,
+        filename: "Quotation.pdf",
+        image: {
+            type: "jpeg",
+            quality: 1
+        },
+        html2canvas: {
+            scale: 1.5,
+            useCORS: true,
+            scrollY: 0
+        },
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait"
+        },
+        pagebreak: {
+            mode: ['avoid-all']
+        }
+    };
+
+    html2pdf()
+        .set(options)
+        .from(element)
+        .save();
+}
+</script>
+
+</body>
+</html>
